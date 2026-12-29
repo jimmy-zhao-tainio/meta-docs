@@ -33,54 +33,6 @@
       <Status>Current</Status>
       <Summary>An agent-built, end-to-end AdventureWorks implementation of the modeled BI stack.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:referencesection" ParentSubjectId="public:meta-bi">
-      <DisplayName>MetaAnalytics.Script</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Write analytical definitions, save them in a MetaAnalytics workspace and translate them into Tabular and Multidimensional models.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script:comparison" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:guide" ParentSubjectId="public:meta-bi:analytics-script">
-      <DisplayName>One definition in DAX and MDX</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script.DAX and MDX compared</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script:comparison</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Compare the generated expressions for a rate, a total across eligible pairs and a sum over visits.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script:decisions" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:guide" ParentSubjectId="public:meta-bi:analytics-script">
-      <DisplayName>Design decisions and portability</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script.Design decisions</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script:decisions</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Understand which choices belong to the author, which the model preserves and where target behaviour can diverge.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script:scope" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:guide" ParentSubjectId="public:meta-bi:analytics-script">
-      <DisplayName>Calendars, populations and orders</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script.Calendars, keys and orders</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script:scope</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Choose which keys contribute, how often they count and where a measure is read.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script:tutorial" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:guide" ParentSubjectId="public:meta-bi:analytics-script">
-      <DisplayName>A rate, a period and a closing value</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script.A first script</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script:tutorial</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Build a rate, extend the saved model with two different closing values and inspect both generated targets.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="public:meta-bi:analytics-script:usage" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:guide" ParentSubjectId="public:meta-bi:analytics-script">
-      <DisplayName>Writing scripts</DisplayName>
-      <DisplayPath>Reference.Meta-BI.MetaAnalytics.Script.Authoring reference</DisplayPath>
-      <NativeId>public:meta-bi:analytics-script:usage</NativeId>
-      <SourceTypeName>AuthoredPage</SourceTypeName>
-      <Status>Current</Status>
-      <Summary>Choose a workspace, declare typed inputs, write measures and extend a model safely.</Summary>
-    </DocumentationSubject>
     <DocumentationSubject Id="public:meta-bi:cli" DocumentationSourceId="source:authored:public-reference" DocumentationSubjectTypeId="subject-type:referencesection" ParentSubjectId="public:meta-bi" PreviousSubjectId="public:meta-bi:adapters">
       <DisplayName>CLI</DisplayName>
       <DisplayPath>Reference.Meta-BI.CLI</DisplayPath>

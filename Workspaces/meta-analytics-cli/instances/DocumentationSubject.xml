@@ -61,8 +61,8 @@
       <DisplayPath>meta-analytics add-attribute-permission --metadata-permission</DisplayPath>
       <NativeId>opt-add-attribute-permission-metadata-permission</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>MetadataPermission record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Metadata permission.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-attribute-permission:option:role" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-attribute-permission" PreviousSubjectId="source:cli:meta-analytics:app:command:add-attribute-permission:option:metadata-permission">
       <DisplayName>--role</DisplayName>
@@ -125,8 +125,8 @@
       <DisplayPath>meta-analytics add-attribute-relationship --relationship-type</DisplayPath>
       <NativeId>opt-add-attribute-relationship-relationship-type</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>AttributeRelationshipType record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Relationship type.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-attribute-relationship:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-attribute-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-attribute-relationship:option:relationship-type">
       <DisplayName>--workspace</DisplayName>
@@ -197,8 +197,8 @@
       <DisplayPath>meta-analytics add-attribute --data-category</DisplayPath>
       <NativeId>opt-add-attribute-data-category</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>DataCategory record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Data category.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-attribute:option:data-type-id" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-attribute" PreviousSubjectId="source:cli:meta-analytics:app:command:add-attribute:option:data-category">
       <DisplayName>--data-type-id</DisplayName>
@@ -309,8 +309,8 @@
       <DisplayPath>meta-analytics add-attribute --kind</DisplayPath>
       <NativeId>opt-add-attribute-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>AttributeKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Attribute kind.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-attribute:option:name" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-attribute" PreviousSubjectId="source:cli:meta-analytics:app:command:add-attribute:option:kind">
       <DisplayName>--name</DisplayName>
@@ -341,8 +341,8 @@
       <DisplayPath>meta-analytics add-attribute --summarize-by</DisplayPath>
       <NativeId>opt-add-attribute-summarize-by</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>AttributeSummarization record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Summarize by.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-attribute:option:table" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-attribute" PreviousSubjectId="source:cli:meta-analytics:app:command:add-attribute:option:summarize-by">
       <DisplayName>--table</DisplayName>
@@ -461,16 +461,16 @@
       <DisplayPath>meta-analytics add-data-source --provider</DisplayPath>
       <NativeId>opt-add-data-source-provider</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>DataProvider record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Provider name.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-data-source:option:source-kind" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-data-source" PreviousSubjectId="source:cli:meta-analytics:app:command:add-data-source:option:provider">
       <DisplayName>--source-kind</DisplayName>
       <DisplayPath>meta-analytics add-data-source --source-kind</DisplayPath>
       <NativeId>opt-add-data-source-source-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>DataSourceKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Source kind.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-data-source:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-data-source" PreviousSubjectId="source:cli:meta-analytics:app:command:add-data-source:option:source-kind">
       <DisplayName>--workspace</DisplayName>
@@ -653,8 +653,8 @@
       <DisplayPath>meta-analytics add-hierarchy --kind</DisplayPath>
       <NativeId>opt-add-hierarchy-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>HierarchyKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Hierarchy kind.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-hierarchy:option:name" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-hierarchy" PreviousSubjectId="source:cli:meta-analytics:app:command:add-hierarchy:option:kind">
       <DisplayName>--name</DisplayName>
@@ -1221,26 +1221,26 @@
       <DisplayPath>meta-analytics add-relationship --cardinality</DisplayPath>
       <NativeId>opt-add-relationship-cardinality</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>RelationshipCardinality record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Cardinality.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:cross-filter-direction" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:cardinality">
       <DisplayName>--cross-filter-direction</DisplayName>
       <DisplayPath>meta-analytics add-relationship --cross-filter-direction</DisplayPath>
       <NativeId>opt-add-relationship-cross-filter-direction</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>CrossFilterDirection record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Cross-filter direction.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:explicit-filter-path" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:cross-filter-direction">
-      <DisplayName>--explicit-filter-path</DisplayName>
-      <DisplayPath>meta-analytics add-relationship --explicit-filter-path</DisplayPath>
-      <NativeId>opt-add-relationship-explicit-filter-path</NativeId>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:description" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:cross-filter-direction">
+      <DisplayName>--description</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --description</DisplayPath>
+      <NativeId>opt-add-relationship-description</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
       <Status>New</Status>
-      <Summary>ExplicitFilterPath record ID. Omit to use the default filter path.</Summary>
+      <Summary>Description.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:from-attribute" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:explicit-filter-path">
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:from-attribute" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:description">
       <DisplayName>--from-attribute</DisplayName>
       <DisplayPath>meta-analytics add-relationship --from-attribute</DisplayPath>
       <NativeId>opt-add-relationship-from-attribute</NativeId>
@@ -1280,23 +1280,79 @@
       <Status>New</Status>
       <Summary>Intermediate table id.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:referential-integrity-guarantee" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:intermediate-table">
-      <DisplayName>--referential-integrity-guarantee</DisplayName>
-      <DisplayPath>meta-analytics add-relationship --referential-integrity-guarantee</DisplayPath>
-      <NativeId>opt-add-relationship-referential-integrity-guarantee</NativeId>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-active" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:intermediate-table">
+      <DisplayName>--is-active</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-active</DisplayPath>
+      <NativeId>opt-add-relationship-is-active</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
       <Status>New</Status>
-      <Summary>ReferentialIntegrityGuarantee record ID. Supply only if each source row has a matching target key.</Summary>
+      <Summary>Whether the relationship is active.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:relationship-kind" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:referential-integrity-guarantee">
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-active:allowed-value:false" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliallowedvalue" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-active">
+      <DisplayName>false</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-active value false</DisplayPath>
+      <NativeId>allowed-boolean-false</NativeId>
+      <SourceTypeName>MetaCli.AllowedValue</SourceTypeName>
+      <Status>New</Status>
+      <Summary></Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-active:allowed-value:true" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliallowedvalue" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-active" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-active:allowed-value:false">
+      <DisplayName>true</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-active value true</DisplayPath>
+      <NativeId>allowed-boolean-true</NativeId>
+      <SourceTypeName>MetaCli.AllowedValue</SourceTypeName>
+      <Status>New</Status>
+      <Summary></Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-required" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-active">
+      <DisplayName>--is-required</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-required</DisplayPath>
+      <NativeId>opt-add-relationship-is-required</NativeId>
+      <SourceTypeName>MetaCli.Option</SourceTypeName>
+      <Status>New</Status>
+      <Summary>Whether the relationship is required.</Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-required:allowed-value:false" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliallowedvalue" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-required">
+      <DisplayName>false</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-required value false</DisplayPath>
+      <NativeId>allowed-boolean-false</NativeId>
+      <SourceTypeName>MetaCli.AllowedValue</SourceTypeName>
+      <Status>New</Status>
+      <Summary></Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:is-required:allowed-value:true" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliallowedvalue" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-required" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-required:allowed-value:false">
+      <DisplayName>true</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --is-required value true</DisplayPath>
+      <NativeId>allowed-boolean-true</NativeId>
+      <SourceTypeName>MetaCli.AllowedValue</SourceTypeName>
+      <Status>New</Status>
+      <Summary></Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:name" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:is-required">
+      <DisplayName>--name</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --name</DisplayPath>
+      <NativeId>opt-add-relationship-name</NativeId>
+      <SourceTypeName>MetaCli.Option</SourceTypeName>
+      <Status>New</Status>
+      <Summary>Relationship name.</Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:relationship-kind" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:name">
       <DisplayName>--relationship-kind</DisplayName>
       <DisplayPath>meta-analytics add-relationship --relationship-kind</DisplayPath>
       <NativeId>opt-add-relationship-relationship-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>RelationshipKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Relationship kind.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:to-attribute" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:relationship-kind">
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:role-name" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:relationship-kind">
+      <DisplayName>--role-name</DisplayName>
+      <DisplayPath>meta-analytics add-relationship --role-name</DisplayPath>
+      <NativeId>opt-add-relationship-role-name</NativeId>
+      <SourceTypeName>MetaCli.Option</SourceTypeName>
+      <Status>New</Status>
+      <Summary>Role name.</Summary>
+    </DocumentationSubject>
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-relationship:option:to-attribute" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-relationship" PreviousSubjectId="source:cli:meta-analytics:app:command:add-relationship:option:role-name">
       <DisplayName>--to-attribute</DisplayName>
       <DisplayPath>meta-analytics add-relationship --to-attribute</DisplayPath>
       <NativeId>opt-add-relationship-to-attribute</NativeId>
@@ -1341,8 +1397,8 @@
       <DisplayPath>meta-analytics add-role-member --member-kind</DisplayPath>
       <NativeId>opt-add-role-member-member-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>RoleMemberKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Member kind.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-role-member:option:member-name" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-role-member" PreviousSubjectId="source:cli:meta-analytics:app:command:add-role-member:option:member-kind">
       <DisplayName>--member-name</DisplayName>
@@ -1413,8 +1469,8 @@
       <DisplayPath>meta-analytics add-security-role --permission</DisplayPath>
       <NativeId>opt-add-security-role-permission</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>ModelPermission record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Permission.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-security-role:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-security-role" PreviousSubjectId="source:cli:meta-analytics:app:command:add-security-role:option:permission">
       <DisplayName>--workspace</DisplayName>
@@ -1509,8 +1565,8 @@
       <DisplayPath>meta-analytics add-table-permission --metadata-permission</DisplayPath>
       <NativeId>opt-add-table-permission-metadata-permission</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>MetadataPermission record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Metadata permission.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-table-permission:option:role" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-table-permission" PreviousSubjectId="source:cli:meta-analytics:app:command:add-table-permission:option:metadata-permission">
       <DisplayName>--role</DisplayName>
@@ -1597,8 +1653,8 @@
       <DisplayPath>meta-analytics add-table --data-category</DisplayPath>
       <NativeId>opt-add-table-data-category</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>DataCategory record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Data category.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-table:option:description" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-table" PreviousSubjectId="source:cli:meta-analytics:app:command:add-table:option:data-category">
       <DisplayName>--description</DisplayName>
@@ -1653,8 +1709,8 @@
       <DisplayPath>meta-analytics add-table --kind</DisplayPath>
       <NativeId>opt-add-table-kind</NativeId>
       <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>Changed</Status>
-      <Summary>TableKind record ID.</Summary>
+      <Status>New</Status>
+      <Summary>Table kind.</Summary>
     </DocumentationSubject>
     <DocumentationSubject Id="source:cli:meta-analytics:app:command:add-table:option:model" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:add-table" PreviousSubjectId="source:cli:meta-analytics:app:command:add-table:option:kind">
       <DisplayName>--model</DisplayName>
@@ -1728,181 +1784,13 @@
       <Status>New</Status>
       <Summary>Choose one workspace representation.</Summary>
     </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:create">
-      <DisplayName>meta-analytics from script-code</DisplayName>
-      <DisplayPath>meta-analytics from script-code</DisplayPath>
-      <NativeId>exec-from-script-code</NativeId>
-      <SourceTypeName>MetaCli.ExecutableCommand</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Read an analytics script from text. Start with module and the model name, then write one definition per line.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:code" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code">
-      <DisplayName>--code</DisplayName>
-      <DisplayPath>meta-analytics from script-code --code</DisplayPath>
-      <NativeId>option-from-script-code-code</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Analytics script text. On a new model, omitting source declarations introduces non-nullable Decimal inputs.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:output-connection-env" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code:option:code">
-      <DisplayName>--output-connection-env</DisplayName>
-      <DisplayPath>meta-analytics from script-code --output-connection-env</DisplayPath>
-      <NativeId>option-from-script-code-output-connection-env</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Environment variable containing the SQL Server connection string. Required with --output-sql.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:output-csharp" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code:option:output-connection-env">
-      <DisplayName>--output-csharp</DisplayName>
-      <DisplayPath>meta-analytics from script-code --output-csharp</DisplayPath>
-      <NativeId>option-from-script-code-output-csharp</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create a C# workspace at this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:output-sql" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code:option:output-csharp">
-      <DisplayName>--output-sql</DisplayName>
-      <DisplayPath>meta-analytics from script-code --output-sql</DisplayPath>
-      <NativeId>option-from-script-code-output-sql</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create a SQL workspace described by this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:output-xml" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code:option:output-sql">
-      <DisplayName>--output-xml</DisplayName>
-      <DisplayPath>meta-analytics from script-code --output-xml</DisplayPath>
-      <NativeId>option-from-script-code-output-xml</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create an XML workspace at this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code:option:output-xml">
-      <DisplayName>--workspace</DisplayName>
-      <DisplayPath>meta-analytics from script-code --workspace</DisplayPath>
-      <NativeId>option-from-script-code-workspace</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Existing MetaAnalytics workspace to update. Defaults to the current directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-code:parameter-group:target" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliparametergroup" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-code">
-      <DisplayName>target</DisplayName>
-      <DisplayPath>meta-analytics from script-code group target</DisplayPath>
-      <NativeId>group-from-script-code-target</NativeId>
-      <SourceTypeName>MetaCli.ParameterGroup</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Choose one workspace target. Defaults to the current directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-code">
-      <DisplayName>meta-analytics from script-file</DisplayName>
-      <DisplayPath>meta-analytics from script-file</DisplayPath>
-      <NativeId>exec-from-script-file</NativeId>
-      <SourceTypeName>MetaCli.ExecutableCommand</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Read an analytics script from a .mas file. On a new model, omitting source declarations introduces non-nullable Decimal inputs.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:output-connection-env" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file">
-      <DisplayName>--output-connection-env</DisplayName>
-      <DisplayPath>meta-analytics from script-file --output-connection-env</DisplayPath>
-      <NativeId>option-from-script-file-output-connection-env</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Environment variable containing the SQL Server connection string. Required with --output-sql.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:output-csharp" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file:option:output-connection-env">
-      <DisplayName>--output-csharp</DisplayName>
-      <DisplayPath>meta-analytics from script-file --output-csharp</DisplayPath>
-      <NativeId>option-from-script-file-output-csharp</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create a C# workspace at this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:output-sql" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file:option:output-csharp">
-      <DisplayName>--output-sql</DisplayName>
-      <DisplayPath>meta-analytics from script-file --output-sql</DisplayPath>
-      <NativeId>option-from-script-file-output-sql</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create a SQL workspace described by this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:output-xml" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file:option:output-sql">
-      <DisplayName>--output-xml</DisplayName>
-      <DisplayPath>meta-analytics from script-file --output-xml</DisplayPath>
-      <NativeId>option-from-script-file-output-xml</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Create an XML workspace at this directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:path" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file:option:output-xml">
-      <DisplayName>--path</DisplayName>
-      <DisplayPath>meta-analytics from script-file --path</DisplayPath>
-      <NativeId>option-from-script-file-path</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Path to the .mas file to import.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file:option:path">
-      <DisplayName>--workspace</DisplayName>
-      <DisplayPath>meta-analytics from script-file --workspace</DisplayPath>
-      <NativeId>option-from-script-file-workspace</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Existing MetaAnalytics workspace to update. Defaults to the current directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:from-script-file:parameter-group:target" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:cliparametergroup" ParentSubjectId="source:cli:meta-analytics:app:command:from-script-file">
-      <DisplayName>target</DisplayName>
-      <DisplayPath>meta-analytics from script-file group target</DisplayPath>
-      <NativeId>group-from-script-file-target</NativeId>
-      <SourceTypeName>MetaCli.ParameterGroup</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Choose one workspace target. Defaults to the current directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:help" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:from-script-file">
+    <DocumentationSubject Id="source:cli:meta-analytics:app:command:help" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:create">
       <DisplayName>meta-analytics help</DisplayName>
       <DisplayPath>meta-analytics help</DisplayPath>
       <NativeId>exec-help</NativeId>
       <SourceTypeName>MetaCli.ExecutableCommand</SourceTypeName>
       <Status>New</Status>
       <Summary>Show help.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:to-script-code" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:help">
-      <DisplayName>meta-analytics to script-code</DisplayName>
-      <DisplayPath>meta-analytics to script-code</DisplayPath>
-      <NativeId>exec-to-script-code</NativeId>
-      <SourceTypeName>MetaCli.ExecutableCommand</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Write sources, direct key bindings and supported measures as a script to standard output.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:to-script-code:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:to-script-code">
-      <DisplayName>--workspace</DisplayName>
-      <DisplayPath>meta-analytics to script-code --workspace</DisplayPath>
-      <NativeId>option-to-script-code-workspace</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>MetaAnalytics workspace to export. Defaults to the current directory.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:to-script-path" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clicommand" ParentSubjectId="source:cli:meta-analytics:app" PreviousSubjectId="source:cli:meta-analytics:app:command:to-script-code">
-      <DisplayName>meta-analytics to script-path</DisplayName>
-      <DisplayPath>meta-analytics to script-path</DisplayPath>
-      <NativeId>exec-to-script-path</NativeId>
-      <SourceTypeName>MetaCli.ExecutableCommand</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Write sources, direct key bindings and supported measures to a new .mas file.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:to-script-path:option:out" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:to-script-path">
-      <DisplayName>--out</DisplayName>
-      <DisplayPath>meta-analytics to script-path --out</DisplayPath>
-      <NativeId>option-to-script-path-out</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>Path to a new .mas file. Existing files are never overwritten.</Summary>
-    </DocumentationSubject>
-    <DocumentationSubject Id="source:cli:meta-analytics:app:command:to-script-path:option:workspace" DocumentationSourceId="source:cli:meta-analytics" DocumentationSubjectTypeId="subject-type:clioption" ParentSubjectId="source:cli:meta-analytics:app:command:to-script-path" PreviousSubjectId="source:cli:meta-analytics:app:command:to-script-path:option:out">
-      <DisplayName>--workspace</DisplayName>
-      <DisplayPath>meta-analytics to script-path --workspace</DisplayPath>
-      <NativeId>option-to-script-path-workspace</NativeId>
-      <SourceTypeName>MetaCli.Option</SourceTypeName>
-      <Status>New</Status>
-      <Summary>MetaAnalytics workspace to export. Defaults to the current directory.</Summary>
     </DocumentationSubject>
   </DocumentationSubjectList>
 </MetaDocs>

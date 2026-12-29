@@ -18,36 +18,6 @@
       <Selection></Selection>
       <Title>Demo</Title>
     </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script" DocumentationSubjectId="public:meta-bi:analytics-script" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi</ParentNodeId>
-      <Selection></Selection>
-      <Title>MetaAnalytics.Script</Title>
-    </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script-comparison" DocumentationSubjectId="public:meta-bi:analytics-script:comparison" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi-analytics-script</ParentNodeId>
-      <Selection></Selection>
-      <Title>DAX and MDX compared</Title>
-    </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script-decisions" DocumentationSubjectId="public:meta-bi:analytics-script:decisions" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi-analytics-script</ParentNodeId>
-      <Selection></Selection>
-      <Title>Design decisions</Title>
-    </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script-scope" DocumentationSubjectId="public:meta-bi:analytics-script:scope" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi-analytics-script</ParentNodeId>
-      <Selection></Selection>
-      <Title>Calendars, keys and orders</Title>
-    </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script-tutorial" DocumentationSubjectId="public:meta-bi:analytics-script:tutorial" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi-analytics-script</ParentNodeId>
-      <Selection></Selection>
-      <Title>A first script</Title>
-    </DocumentationViewNode>
-    <DocumentationViewNode Id="view:default:node:public-meta-bi-analytics-script-usage" DocumentationSubjectId="public:meta-bi:analytics-script:usage" DocumentationViewId="view:default">
-      <ParentNodeId>view:default:node:public-meta-bi-analytics-script</ParentNodeId>
-      <Selection></Selection>
-      <Title>Authoring reference</Title>
-    </DocumentationViewNode>
     <DocumentationViewNode Id="view:default:node:public-meta-bi-cli" DocumentationSubjectId="public:meta-bi:cli" DocumentationViewId="view:default" PreviousNodeId="view:default:node:public-meta-bi-adapters">
       <ParentNodeId>view:default:node:public-meta-bi</ParentNodeId>
       <Title>CLI</Title>
