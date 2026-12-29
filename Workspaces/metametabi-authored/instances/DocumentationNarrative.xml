@@ -219,6 +219,512 @@ Cleanup drops `AdventureWorksRawVault`, `AdventureWorksBusinessVault`, `Adventur
       <Slot>Summary</Slot>
       <Title>Summary</Title>
     </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:comparison:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script:comparison">
+      <Body>A total can ask the engine to evaluate a calculation again or to add the answers already obtained at each key. The difference is visible in the generated DAX and MDX.
+
+The formulas below come from the [rate tutorial](#subject-public-meta-bi-analytics-script-tutorial) and the [Routes module](#subject-public-meta-bi-analytics-script-scope). Line breaks and indentation have been added for reading. Each expression belongs to its generated target model.
+
+## Start with the same division
+
+In the script, `rate = passed / checked` refers to two sums. Tabular stores the following measure expression.
+
+```dax
+DIVIDE([passed], [checked])
+```
+
+The cube stores a calculated member. It explicitly checks both operands before division.
+
+```mdx
+CREATE MEMBER CURRENTCUBE.[Measures].[rate] AS
+    IIF(
+        IsEmpty([Measures].[passed]) OR IsEmpty([Measures].[checked]),
+        NULL,
+        Divide([Measures].[passed], [Measures].[checked])
+    )
+```
+
+Both definitions return a missing reading for a zero denominator. The script fixes that choice even though the native functions also accept a fallback. See [DAX DIVIDE](https://learn.microsoft.com/en-us/dax/divide-function-dax) and [MDX Divide](https://learn.microsoft.com/en-us/sql/mdx/divide-mdx?view=sql-server-ver17).
+
+## Change the period
+
+For `monthRate = rate[toDate(fiscal.Month)]`, the Tabular Weave captures the anchor before clearing the calendar. It constructs the date set and evaluates `[rate]` under those dates. This is the final part of the generated DAX expression, where `__ResultDays` already holds the chosen rows.
+
+```dax
+RETURN IF(
+    NOT ISBLANK(__Anchor) &amp;&amp; NOT ISEMPTY(__ResultDays),
+    CALCULATE(
+        [rate],
+        REMOVEFILTERS('Dates'),
+        TREATAS(SELECTCOLUMNS(__ResultDays, "CalendarDate", 'Dates'[Day]), 'Dates'[Day])
+    )
+)
+```
+
+The cube starts from the day at the end of the current member's period. The following set expression appears in the MDX for both sums.
+
+```mdx
+PeriodsToDate(
+    [Dates].[fiscal].[Month],
+    ClosingPeriod([Dates].[fiscal].[Day], [Dates].[fiscal].CurrentMember)
+)
+```
+
+The cube totals `passed` and `checked` separately over that set and divides the results. Adding the daily values of `rate` would produce 0.625 for the tutorial's first two days. The requested answer is 0.2.
+
+The DAX mechanism changes the filter context of a named measure. The MDX mechanism here follows the calculated member's dependencies down to measures with a defined aggregation rule. See [CALCULATE](https://learn.microsoft.com/en-us/dax/calculate-function-dax), [CurrentMember](https://learn.microsoft.com/en-us/sql/mdx/currentmember-mdx?view=sql-server-ver17) and [PeriodsToDate](https://learn.microsoft.com/en-us/sql/mdx/periodstodate-mdx?view=sql-server-ver17).
+
+## Keep a pair together
+
+In Routes, `overall = ratio[eligible]` evaluates the ratio once over all admitted pairs. Here is the full DAX expression.
+
+```dax
+CALCULATE(
+    [ratio],
+    KEEPFILTERS(
+        FILTER(
+            CROSSJOIN(VALUES('Destinations'[finish]), VALUES('Origins'[start])),
+            [admit] &gt; 0
+        )
+    )
+)
+```
+
+The table passed to [KEEPFILTERS](https://learn.microsoft.com/en-us/dax/keepfilters-function-dax) has both key columns. On the cube, the corresponding input to each sum is one set of tuples.
+
+```mdx
+Filter(
+    Existing (
+        [Destinations].[finish].[finish].Members *
+        [Origins].[start].[start].Members
+    ),
+    [Measures].[admit] &gt; 0
+)
+```
+
+In both cases the destination and origin remain together through admission. Splitting the result into two independent lists could let a rejected combination back into the total.
+
+## Count repeated visits
+
+Changing the script to `weighted = sum(known(ratio by eligible))` changes where division happens. Now the calculation reads `ratio` inside the iteration and multiplies each present value by its visit count.
+
+**DAX**
+
+```dax
+SUMX(
+    KEEPFILTERS(
+        FILTER(
+            CROSSJOIN(VALUES('Destinations'[finish]), VALUES('Origins'[start])),
+            [admit] &gt; 0
+        )
+    ),
+    VAR __VisitValue = [ratio]
+    RETURN IF(ISBLANK(__VisitValue), BLANK(), [admit] * __VisitValue)
+)
+```
+
+**MDX**
+
+```mdx
+CREATE MEMBER CURRENTCUBE.[Measures].[weighted] AS
+    Sum(
+        Filter(
+            Existing (
+                [Destinations].[finish].[finish].Members *
+                [Origins].[start].[start].Members
+            ),
+            [Measures].[admit] &gt; 0
+        ),
+        [Measures].[admit] * [Measures].[ratio]
+    )
+```
+
+Read the second argument of [SUMX](https://learn.microsoft.com/en-us/dax/sumx-function-dax) or [Sum](https://learn.microsoft.com/en-us/sql/mdx/sum-mdx?view=sql-server-ver17) to identify what contributes once per row or tuple. The same test exposes an accidental sum of percentages or a repeated distinct count.
+
+## Where the report enters the calculation
+
+| Decision | Tabular | Multidimensional |
+|---|---|---|
+| Identify the subject | Check key scope and one matching row using the full key | Assemble the current tuple from the role hierarchies |
+| Hold the selection | Restore the selected role keys with `ALLSELECTED` | Bind the key set in the subcube and show individual subjects on the outer axis |
+| Compare scores | Count strictly better rows | Rank the tuple by its numeric score |
+| Read an absolute slot | Isolate the last score group in an ordered prefix | Index an ordered set and evaluate a one-tuple subset |
+
+For comparisons, expose the declared keys in the query and keep the peer selection separate from the displayed subject. Filtering a report to one key can legitimately leave only one competitor. See [ALLSELECTED](https://learn.microsoft.com/en-us/dax/allselected-function-dax) and [the design decisions](#subject-public-meta-bi-analytics-script-decisions) for the assumptions behind these translations.</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>One definition in DAX and MDX</Title>
+    </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:decisions:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script:decisions">
+      <Body>Two calculations may agree for every row in a report and still disagree at the total. The useful test of a shared definition is what happens when another author changes its context.
+
+## Keep the definition available for a second evaluation
+
+Consider `rate = passed / checked`. A saved number loses the relationship between the numerator and denominator. A later author needs both to ask for a period rate. A `RatioMeasure` therefore retains references to two measures, and a `CalendarMeasure` refers to the ratio, the fact relationship, the window and the reading rule.
+
+This has a cost. On Tabular the Weave can ask the target to evaluate a named measure under a different set of filters. For a cube total the Weave must establish how each contributing measure aggregates. The cube path supports scalar arithmetic, ratios, constants and choices over compatible inputs on one fact table. A nested calendar or keyed dependency in such a total exceeds that path today.
+
+**Consequence.** Rewriting a rejected total as a sum of the inner results changes the question. A conversion failure preserves the distinction and gives the author a chance to choose a different calculation.
+
+## Separate identity from frequency
+
+An order line, a customer and a customer in a particular month have different identities. Summing a distinct count over months counts repeat customers several times. Recomputing it over the period counts them once.
+
+The model can express both. The period reading retains the distinct-count measure. A keyed sum evaluates a separate score at each month. On the cube, `Aggregate` can use the native aggregation rule over contributing facts. `Sum` over the monthly scores adds already calculated values. On Tabular the parallel choice is between a measure in a changed filter context and an iterator over keys. See [MDX Aggregate](https://learn.microsoft.com/en-us/sql/mdx/aggregate-mdx?view=sql-server-ver17) and [DAX DISTINCTCOUNT](https://learn.microsoft.com/en-us/dax/distinctcount-function-dax).
+
+A `Population` extends this idea to a combination of keys. It retains both the relationships and an occurrence measure. A positive count lets one key combination through a restriction. An iteration can also use its count as a weight. The model has no individual identities for repeated visits to that combination, so it cannot identify the second visit or order visits within the pair.
+
+## Give absence a meaning before comparing values
+
+| Situation | Script decision | Why it matters |
+|---|---|---|
+| A count over an empty input | Zero | A key with no rows can still be counted among the keys under study. |
+| A requested period or day does not exist | Missing, even for a count | There was no destination at which to evaluate the count. |
+| A ratio has a missing operand or a zero denominator | Missing | An undefined proportion cannot pull down a mean as a measured zero would. |
+| A valid key has a missing sort score | Exclude it from the order | An unknown score must not tie with zero or outrank a negative result. |
+| A destination has a score but the requested value is missing | Keep the slot and return missing | Changing the measure being read must not move its neighbours. |
+
+These choices have to survive native defaults. For example, [DAX RANKX](https://learn.microsoft.com/en-us/dax/rankx-function-dax) can treat a blank numeric score as zero. The order excludes missing scores before ranking. On the cube the equivalent eligibility test uses [IsEmpty](https://learn.microsoft.com/en-us/sql/mdx/isempty-mdx?view=sql-server-ver17). A comparison uses the underlying values, so identical display rounding alone does not establish a tie.
+
+## Make the population independent of the displayed row
+
+Selecting a set of keys and then displaying a single subject requires two contexts. First capture the subject. Then restore the surrounding selection on the relevant keys and evaluate admission there. Reversing those steps can lose the subject. Applying the admission test too early can lose its peers.
+
+The script places `selected` at the use of a population or in the order declaration. This leaves the same population available for a local calculation. In DAX the Weave restores each role key with [ALLSELECTED](https://learn.microsoft.com/en-us/dax/allselected-function-dax). The cube uses a named set of candidate keys and tests admission in the cell. The selection belongs in the subselect, the displayed subject on the outer axis.
+
+A joint eligibility rule and an outer selection containing only particular pairs are distinct requirements. Preserving a tuple through admission establishes the former. It does not establish arbitrary correlated outer selections or selection inside nested iterators.
+
+## Refuse an accidental tie-breaker
+
+Suppose four pairs have the following scores and values. The author sorts by score and asks for a neighbouring value.
+
+| Pair | Score | Value | Descending rank | Unique position |
+|---|---:|---:|---:|---:|
+| A | 15 | 20 | 1 | missing |
+| B | 15 | 30 | 1 | missing |
+| C | 15 | 3000 | 1 | missing |
+| D | 13 | 13 | 4 | 4 |
+
+The previous value from D could be 20, 30 or 3000. The order gives no reason to choose one. `place` can answer the rank question. `position` and a relative step require a unique subject. Every lookup requires a unique destination.
+
+**Tabular.** [OFFSET](https://learn.microsoft.com/en-us/dax/offset-function-dax) can extend an order with identifying columns when needed. That would give a definite answer to a question the author left unresolved. Instead the Weave uses the boundary behaviour of [TOPN](https://learn.microsoft.com/en-us/dax/topn-function-dax). A prefix through slot three contains all tied scores at that boundary. Taking the leading group in reverse order isolates the boundary group. Only a singleton yields a value. An explicit range check also prevents an oversized prefix from returning the last row.
+
+**Multidimensional.** [Order](https://learn.microsoft.com/en-us/sql/mdx/order-mdx?view=sql-server-ver17) with `BASC` or `BDESC` orders the whole tuple population across the hierarchy. [Rank](https://learn.microsoft.com/en-us/sql/mdx/rank-mdx?view=sql-server-ver17) with a score gives equal scores equal rank. With `N` tuples and a tie group of size `t`, there are `N − t` strictly better or worse tuples. Adding the two one-based ranks gives `N + 2 − t`. A sum of `N + 1` therefore proves uniqueness at the subject or the chosen slot. In the table, D scores 4 + 1 = 5. Each tied pair scores 1 + 2 = 3.
+
+## What to check before relying on a port
+
+1. **Aggregation.** Change the denominators and repeat a key across two periods. Check the total as well as the detail rows. The current cube mapper rejects a physical source-column mean. A mean over keys gives different weights.
+2. **Context.** Keep two keys selected and show one. Then restrict the outer selection to that one key. Only the second change should remove its peer.
+3. **Order.** Give tied keys different values. Check the rank, the next unique position and the value reached by stepping into the tie.
+4. **Target.** Inspect the generated models, then deploy, process and query with representative data before claiming matching results. The two-role order control was checked in query scope on both engines. That leaves deployment of the dynamic cube set and more complex selections to verify.
+
+The current script expresses one numeric ordering measure, individual slots and relative offsets. Secondary ordering keys, arbitrary frames, cube calculation passes and report-axis construction remain outside these definitions. See [the generated expressions](#subject-public-meta-bi-analytics-script-comparison) and [the target evidence](https://github.com/jimmy-zhao-tainio/meta-bi/blob/main/MetaAnalytics/MeasureSupport/README.md#order-position-and-navigation).</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>Design decisions and portability</Title>
+    </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script">
+      <Body>Write analytical definitions, save them in a MetaAnalytics workspace and translate them into Tabular and Multidimensional models.</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>MetaAnalytics.Script</Title>
+    </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:scope:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script:scope">
+      <Body>Which observations contribute? How often does each count? Where should the calculation be read? Each decision can be reused by several measures.
+
+## Choose a window, then a reading
+
+Using the `fiscal` calendar from the [first script](#subject-public-meta-bi-analytics-script-tutorial), the last visible calendar day anchors the window. It can be a day with no facts. Supply one row per day and sortable period keys that distinguish different years.
+
+| Expression | Days available to the measure |
+|---|---|
+| `rate[toDate(fiscal.Month)]` | From the beginning of the anchor month through the anchor |
+| `rate[trailing(fiscal.Day, 7)]` | Up to seven calendar days ending at the anchor |
+| `rate[period(fiscal.Month, -1)]` | The whole preceding month |
+| `rate[period(fiscal.Month, 0)]` | The whole current month, including later days |
+| `rate[corresponding(fiscal.Month, -1)]` | The same ordinal day of the preceding month |
+
+At 31 March, a shift to the corresponding day of February has no destination. The result is missing. To name a period that crosses a year boundary, use keys such as `202512` and `202601`. The offset counts periods in order.
+
+A plain reading evaluates the definition over the window. `first` and `last` instead evaluate it on a single day. Wrap the reading in `known` inside either function to search for a present value.
+
+```text
+opening = first(rate[toDate(fiscal.Month)])
+firstReading = first(known(rate[toDate(fiscal.Month)]))
+```
+
+Write levels from the broadest period down to the Date key. `trailing` takes the day level and a positive count. The other three forms take a period level. Name an intermediate measure before applying square brackets.
+
+## Choose the unit of a comparison
+
+In [Reach.mas](https://github.com/jimmy-zhao-tainio/meta-bi/blob/main/MetaAnalytics/Script/Examples/Reach.mas), one customer can buy in several months.
+
+```text
+customers = count(distinct(Purchases.CustomerKey))
+monthly by month = customers
+customerMonths = sum(known(monthly by selected month))
+averageMonth = mean(known(monthly by selected month))
+```
+
+If the same person buys twice in January and once in February, the two-month selection has one customer, two customer-months and a mean of one customer per month. `monthly` supplies a score at each month key. The outer calculation decides what to do with those scores.
+
+There is a second score form for a named source sum. [Peers.mas](https://github.com/jimmy-zhao-tainio/meta-bi/blob/main/MetaAnalytics/Script/Examples/Peers.mas) gives a key without rows a score of zero while keeping an unreported amount missing.
+
+```text
+sales = sum(known(lines.amount))
+score by shop = if count(lines) = 0 then 0 else sales
+market = mean(known(score by selected shop))
+standing = place(score by selected shop)
+```
+
+`count(lines)` is the row test in this specific score form. Use `count(lines.id)` for a standalone count of a non-nullable column. A zero score participates in the mean and the descending rank. A missing score participates in neither.
+
+## Keep a combination of keys intact
+
+This module admits an origin and destination together. It can use the same pairs for a total, a sum over visits and a ranking.
+
+```text
+module Routes
+
+domain Origins(key start: Int64)
+domain Destinations(key finish: Int64)
+role origin: Origins
+role destination: Destinations
+source observations(key id: Int64, start: Origins, finish: Destinations, a: Decimal, b: Decimal)
+    by origin = start, destination = finish
+
+x = sum(observations.a)
+y = sum(observations.b)
+ratio = x / y
+visits = count(observations.id)
+admit = if y &gt; 0 then visits else missing
+population eligible by origin, destination = admit
+
+overall = ratio[eligible]
+weighted = sum(known(ratio by eligible))
+reference = ratio[selected(eligible)]
+```
+
+A domain declares a dimension with one non-null key. A role names its use in this script. `by` binds a fact field to that key. Within a script each domain has one independent role. Use separate domains for independent roles and a direct active relationship for each. For cube population expressions, match the fact field name to its dimension key name.
+
+The occurrence rule runs at the complete pair. A positive integer admits it. Zero or missing excludes it. The reader accepts counts, non-negative integer constants, their sums and products, and choices with valid results. An arbitrary decimal measure cannot supply the visit count.
+
+| Admitted pair | x | y | Visits | Ratio |
+|---|---:|---:|---:|---:|
+| A to X | 1 | 2 | 2 | 0.5 |
+| B to Y | 1 | 8 | 1 | 0.125 |
+
+For these inputs, `overall` divides the two totals and gives 0.2. `weighted` gives 2 × 0.5 + 1 × 0.125 = 1.125. Each pair enters the restriction once. Its visit count weights the second calculation. A to Y and B to X still have to qualify independently.
+
+`overall` respects the current row. `reference` restores the surrounding selection on the declared role keys before deciding which pairs qualify. Other filters, such as a date on a different dimension, still apply. The selected visit form is `sum(known(ratio by selected(eligible)))`.
+
+## Look up a different measure
+
+A later author can add this script to the saved Routes workspace. The population already carries its role bindings.
+
+```text
+module Routes
+
+order route = selected(eligible) by ratio desc
+rank = place(route)
+ordinal = position(route)
+prior = x[route - 1]
+following = x[route + 1]
+leader = x[at(route, 1)]
+change = x - prior
+```
+
+The order scores each admitted pair once. A missing score removes the pair from the order. The default direction is ascending. `desc` puts the largest score first. Use `eligible` instead of `selected(eligible)` for an order local to the current context.
+
+`place` counts strictly better scores and adds one. `position` returns a one-based slot only when the score is unique. Three pairs tied at the top all have rank 1. The next pair has position 4 and its previous slot is ambiguous.
+
+Relative navigation requires a unique starting pair and destination. Absolute lookup needs only the destination. An ambiguous slot, a step past either end or a missing value at the destination yields missing. A step never searches for a substitute.
+
+[How the two targets implement these choices](#subject-public-meta-bi-analytics-script-comparison) · [Design decisions](#subject-public-meta-bi-analytics-script-decisions)</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>Calendars, populations and orders</Title>
+    </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:tutorial:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script:tutorial">
+      <Body>On Monday one of two units passes inspection. On Tuesday one of eight passes. What rate should the month show?
+
+The average of the two daily rates is 31.25%. The fraction of inspections that passed is 2 out of 10, or **20%**. To get the latter, define the ratio once and change the days over which it is evaluated.
+
+## Write the definition
+
+Save the following as `Rates.mas` in a new directory. Run the commands from that directory in PowerShell with `meta-analytics` and `meta-convert` on the path. This exercise creates local workspaces. It needs no database server.
+
+```text
+module Operations
+
+domain Dates(key Day: Date, Month: Int32)
+role day: Dates
+calendar fiscal on day (Month, Day)
+
+source readings(Day: Dates, accepted: Int64, inspected: Int64)
+    by day = Day
+
+passed = sum(readings.accepted)
+checked = sum(readings.inspected)
+rate = passed / checked
+monthRate = rate[toDate(fiscal.Month)]
+```
+
+`Dates` supplies the day key. The role `day` tells the calendar and the fact source which date they share. Use a month key such as `202601` that keeps different years distinct. The declaration describes the data a model expects. The two days above are a way to reason about the definition.
+
+The last line asks for the rate from the start of the month through the last visible day. Both sums see the same period. Neither day receives an extra vote for having fewer inspections.
+
+## Save and inspect the model
+
+```powershell
+meta-analytics from script-file --path Rates.mas --output-xml Model
+meta-analytics to script-code --workspace Model
+```
+
+The first command creates an XML workspace. The second reconstructs a script from the saved model. Look for `monthRate = rate[toDate(fiscal.Month)]`. You may also see the role rendered as `dates` and the two sums in a different order. The binding from `readings.Day` to the key of `Dates` survives both changes.
+
+## Add a second question
+
+Suppose the calendar includes a third day with no inspections. A report asks for the closing rate. Does that mean the rate on the last day or the latest rate anyone observed? Keep both definitions and let the report choose.
+
+```powershell
+$extra = @'
+module Operations
+closing = last(rate[toDate(fiscal.Month)])
+lastKnown = last(known(rate[toDate(fiscal.Month)]))
+'@
+meta-analytics from script-code --code $extra --workspace Model
+```
+
+This time `--workspace` amends the existing model. The second author needs only the module, measure and calendar names. Run the amendment once. Repeating it would define the same names twice.
+
+| At the end of day three | With no reading on day three | With 0 passes out of 4 on day three |
+|---|---|---|
+| `monthRate` | 2 / 10 = 20% | 2 / 14 ≈ 14.29% |
+| `closing` | missing | 0% |
+| `lastKnown` | 1 / 8 = 12.5% | 0% |
+
+These are expected readings for the stated inputs. A day without a value and a measured zero lead to different answers. `known` skips only the former.
+
+## Change workspace surface and generate both targets
+
+```powershell
+meta-analytics to script-path --workspace Model --out Complete.mas
+meta-analytics from script-file --path Complete.mas --output-csharp Reopened
+
+meta-convert analytics-to-tabular --workspace Reopened --output-xml Tabular
+meta-convert analytics-to-multi-dimensional --workspace Reopened --output-xml Cube
+```
+
+Inspect `Complete.mas`. It now contains all six measures. Conversion reads the reopened workspace, so the two original pieces of script can be put away.
+
+| In this generated workspace | Where to find the six definitions |
+|---|---|
+| `Tabular` | `instances/TabularMeasure.xml` contains six DAX measures. |
+| `Cube` | `instances/Measure.xml` contains the two physical sums. `instances/MdxCalculation.xml` contains the four calculated members. |
+
+The cube summary counts physical measures. The other four definitions are visible in the calculation list. These commands create metadata. Evaluating it requires a target with data and physical bindings.
+
+Continue with [Writing scripts](#subject-public-meta-bi-analytics-script-usage) or follow [the same rate through DAX and MDX](#subject-public-meta-bi-analytics-script-comparison).</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>A rate, a period and a closing value</Title>
+    </DocumentationNarrative>
+    <DocumentationNarrative Id="public:meta-bi:analytics-script:usage:narrative:summary" DocumentationSubjectId="public:meta-bi:analytics-script:usage">
+      <Body>A script can start with one calculation. As soon as you care about missing values, keys or the spelling of a column, declare the source.
+
+## Start with a file or a string
+
+Save scripts as UTF-8 files with the `.mas` extension. This complete module relies on implicit inputs.
+
+```text
+module Sales
+
+revenue = sum(sales.amount)
+cost = sum(sales.cost)
+profit = revenue - cost
+margin = profit / revenue
+```
+
+When a new module omits every `source` declaration, the reader creates non-nullable Decimal inputs on first use. A misspelling can therefore introduce an extra column. Explicit declarations and amendments to an existing model check the fields against the available sources.
+
+| Task | Command |
+|---|---|
+| Create from a file | `meta-analytics from script-file --path Sales.mas --output-xml Model` |
+| Create from a PowerShell string | `meta-analytics from script-code --code $text --output-csharp ModelCs` |
+| Extend a saved model | `meta-analytics from script-file --path More.mas --workspace Model` |
+| Inspect the reconstructed script | `meta-analytics to script-code --workspace Model` |
+| Write a new file | `meta-analytics to script-path --workspace Model --out Combined.mas` |
+
+Choose one destination per import. `--workspace` updates an existing workspace and defaults to the current directory. `--output-xml` and `--output-csharp` create new workspaces. For SQL Server, use `--output-sql` with the workspace directory and `--output-connection-env` with the name of the environment variable holding the connection string.
+
+## Declare the inputs you mean
+
+Here is a separate module with an optional amount, a row key and a customer who can appear on several rows.
+
+```text
+module Activity
+
+source lines(key id: Int64, customer: Int64, amount: Decimal?)
+tickets = count(lines.id)
+buyers = count(distinct(lines.customer))
+revenue = sum(known(lines.amount))
+"Revenue per buyer" = revenue / buyers
+```
+
+The count of buyers includes customers whose amount is missing. Only the sum ignores missing amounts. If those customers should be excluded from the denominator, changing the numerator alone cannot achieve that.
+
+Use `Int32`, `Int64`, `Decimal`, `Double`, `String`, `Date` or `Boolean`. `Int` and `Text` are accepted spellings for `Int64` and `String`. A trailing `?` permits missing values. Keys must be non-nullable.
+
+| Form | Meaning |
+|---|---|
+| `sum`, `mean`, `min`, `max` | Aggregate a numeric column. Enclose a nullable input in `known(...)`. Check the cube limitation on physical means below. |
+| `count(lines.id)` | Count a non-nullable column. The result on an empty input is zero. |
+| `count(distinct(lines.customer))` | Count distinct non-nullable values. For portable cube calculations use an integer customer key. |
+| `profit / revenue` | A missing operand or zero denominator yields missing. |
+| `a + b`, `a - b`, `a * b` | Combine numeric measures. Missing operands propagate. Use parentheses to change precedence. |
+| `if buyers &gt; 0 then revenue / buyers else missing` | Choose a result using one numeric comparison. A missing comparison operand leaves the result missing. |
+
+Compare with `=`, `!=`, `&lt;`, `&lt;=`, `&gt;` or `&gt;=`. A branch can contain another choice. The literal `missing` belongs in the else branch. Numeric literals are signed 32-bit integers. Write `5 / 100` for a fractional constant.
+
+## Add a calculation later
+
+Save the earlier Sales module first. Supply just this amendment as `More.mas`.
+
+```text
+module Sales
+hidden threshold on sales = 5
+above = if margin * 100 &gt;= threshold then 1 else 0
+```
+
+`module Sales` selects the existing model by name. `on sales` assigns the constant to its fact table. A hidden measure remains available as an operand. With several fact tables, specify a home for constants. Choosing a home table adds no relationship between sources.
+
+Names and keywords are case-sensitive. Quote names containing spaces with double quotes and double an embedded quote. A line starting with `--` is a comment. A definition can continue inside parentheses, after `=` or after an arithmetic operator.
+
+Definitions may refer forward within a module. Redeclare a role if an amendment uses it by name. Existing calendars, populations and orders can be read directly by name. Duplicate names, cycles and a standalone alias such as `copy = profit` fail import. An existing measure can also be used as an operand by identity, as in `measure("measure:sales-amount") / Quantity`. Use the actual ID from the selected workspace.
+
+## What survives export
+
+Export reconstructs supported definitions from a single model with measures. It can change declaration order and role aliases, expand implicit inputs and omit comments. `to script-path` refuses to overwrite an existing file. Preserve the workspace for physical bindings, security, presentation and any model features outside the script surface.
+
+A valid script can meet a narrower target contract during conversion or deployment. In particular, the current cube deployment mapper rejects the physical `Average` emitted for a source-column `mean`. A mean of key scores weights keys instead of rows, which can change the answer.
+
+[Calendar, population and order expressions](#subject-public-meta-bi-analytics-script-scope) · [Command reference](#cli-meta-analytics) · [MetaAnalytics model](#model-metaanalytics)</Body>
+      <LastReviewedImportBatchId></LastReviewedImportBatchId>
+      <Origin>Authored</Origin>
+      <ReviewStatus>Current</ReviewStatus>
+      <Slot>Summary</Slot>
+      <Title>Writing scripts</Title>
+    </DocumentationNarrative>
     <DocumentationNarrative Id="public:meta-bi:cli:narrative:summary:cli" DocumentationSubjectId="public:meta-bi:cli">
       <Body>Command-line tools for BI modeling, conversion, validation, and execution.</Body>
       <Origin>Authored</Origin>

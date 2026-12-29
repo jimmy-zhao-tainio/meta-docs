@@ -3,7 +3,7 @@
   <DocumentationSourceList>
     <DocumentationSource Id="source:authored:public-reference" DocumentationSourceTypeId="source-type:authoreddocumentation" DocumentationWorkspaceId="workspace:default">
       <DisplayName>Authored MetaDocs pages</DisplayName>
-      <ImportedAt>2026-11-17T21:19:32.6270187+00:00</ImportedAt>
+      <ImportedAt>2026-12-29T21:39:16.4526986+00:00</ImportedAt>
       <ImporterId>MetaDocs.Authoring</ImporterId>
       <Locator>modeled</Locator>
       <SourceFingerprint></SourceFingerprint>
@@ -19,10 +19,10 @@
     </DocumentationSource>
     <DocumentationSource Id="source:cli:meta-analytics" DocumentationSourceTypeId="source-type:metacliworkspace" DocumentationWorkspaceId="workspace:default">
       <DisplayName>meta-analytics</DisplayName>
-      <ImportedAt>2026-08-14T20:59:27.9260567+00:00</ImportedAt>
+      <ImportedAt>2026-12-29T21:35:34.8468718+00:00</ImportedAt>
       <ImporterId>MetaDocs.MetaCliWorkspace</ImporterId>
       <Locator>meta-analytics</Locator>
-      <SourceFingerprint>da26f46d3d587bdf6978aac693b5deb600b1b2a41a6c47c2de0baef8863acc2d</SourceFingerprint>
+      <SourceFingerprint>405e70679936338f39f23c61389cb6651608a9a1f9d75b1fe2433b40c4b14c9d</SourceFingerprint>
       <Status>Current</Status>
     </DocumentationSource>
     <DocumentationSource Id="source:cli:meta-cli" DocumentationSourceTypeId="source-type:metacliworkspace" DocumentationWorkspaceId="workspace:default">
@@ -187,10 +187,10 @@
     </DocumentationSource>
     <DocumentationSource Id="source:workspace-model:meta-analytics" DocumentationSourceTypeId="source-type:workspacemodel" DocumentationWorkspaceId="workspace:default">
       <DisplayName>MetaAnalytics</DisplayName>
-      <ImportedAt>2026-08-14T20:59:37.1144354+00:00</ImportedAt>
+      <ImportedAt>2026-12-29T21:35:46.1496863+00:00</ImportedAt>
       <ImporterId>MetaDocs.WorkspaceModel</ImporterId>
       <Locator>source:workspace-model:meta-analytics</Locator>
-      <SourceFingerprint>903c3ffe1297eb2b28e336aed815bf99fb73f3563e0b7f27784f29dcb3424274</SourceFingerprint>
+      <SourceFingerprint>670de35b270e42fa45dad224e88b56b867350e53aa6c8136f6c98868f4f25fbe</SourceFingerprint>
       <Status>Current</Status>
     </DocumentationSource>
     <DocumentationSource Id="source:workspace-model:meta-business-data-vault" DocumentationSourceTypeId="source-type:workspacemodel" DocumentationWorkspaceId="workspace:default">
